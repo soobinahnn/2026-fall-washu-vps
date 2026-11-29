@@ -87,3 +87,19 @@ a:hover {
         gap: 45px;
     }
 }
+body {
+    transition: background-color 0.5s ease;
+}
+
+#homepage-title {
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+#date {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #666;
+    margin: 0 0 65px;
+}
