@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Celestial Time</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Dots&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <svg id="clock" viewBox="0 0 852 393">
+
+            <defs>
+
+                <linearGradient id="sky" x1="0" y1="0" x2=".7" y2="1">
+                    <stop offset="0%"/>
+                    <stop offset="35%"/>
+                    <stop offset="70%"/>
+                    <stop offset="100%"/>
+                </linearGradient>
+
+                <linearGradient id="metal" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%"/>
+                    <stop offset="25%"/>
+                    <stop offset="50%"/>
+                    <stop offset="75%"/>
+                    <stop offset="100%"/>
+                </linearGradient>
+
+                <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-opacity=".65"/>
+                    <stop offset="35%" stop-opacity=".25"/>
+                    <stop offset="65%" stop-opacity=".08"/>
+                    <stop offset="100%" stop-opacity=".55"/>
+                </linearGradient>
+
+                <radialGradient id="glow">
+                    <stop offset="0%" stop-color="#FFF0C5" stop-opacity=".5"/>
+                    <stop offset="40%" stop-color="#FFF0C5" stop-opacity=".18"/>
+                    <stop offset="100%" stop-color="#FFF0C5" stop-opacity="0"/>
+                </radialGradient>
+
+                <radialGradient id="sunSurface" cx="35%" cy="30%" r="75%">
+                    <stop id="sunLight" offset="0%" stop-color="#FFF8DD"/>
+                    <stop id="sunDark" offset="100%" stop-color="#FFB66E"/>
+                </radialGradient>
+
+                <mask id="crescent" maskUnits="userSpaceOnUse"
+                      x="-40" y="-40" width="80" height="80">
+                    <circle r="28" fill="white"/>
+                    <circle cx="13" cy="-9" r="27" fill="black"/>
+                </mask>
+
+                <linearGradient id="moonSurface" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFF8E8"/>
+                    <stop offset="55%" stop-color="#D9E3F3"/>
+                    <stop offset="100%" stop-color="#849BBF"/>
+                </linearGradient>
+
+                <filter id="numberShadow" x="-20%" y="-30%" width="140%" height="160%">
+                    <feDropShadow id="shadow"
+                        dx="0" dy="5" stdDeviation="8"
+                        flood-color="#000000"
+                        flood-opacity=".2"/>
+                </filter>
+
+            </defs>
+
+            <rect width="852" height="393" fill="url(#sky)"/>
+
+            <g id="celestial">
+
+                <g id="stars"></g>
+
+                <g id="orb">
+
+                    <circle id="halo" r="120" fill="url(#glow)"/>
+
+                    <circle id="sun"
+                        r="32"
+                        fill="url(#sunSurface)"/>
+
+                    <circle id="moon"
+                        r="28"
+                        fill="url(#moonSurface)"
+                        mask="url(#crescent)"/>
+
+                </g>
+
+            </g>
+
+            <rect
+                id="border"
+                x="18"
+                y="18"
+                width="816"
+                height="357"
+                rx="15"
+                fill="none"
+                stroke="url(#metal)"
+                stroke-width="4"
+            />
+
+            <text
+                id="digits"
+                x="426"
+                y="275"
+                text-anchor="middle"
+                fill="url(#glass)"
+                stroke="url(#metal)"
+                stroke-width="3"
+                filter="url(#numberShadow)"
+            >12:00</text>
+
+        </svg>
+
+        <section id="controls">
+
+            <div class="modes">
+
+                <button data-mode="numbers">Numbers</button>
+                <button data-mode="celestial">Celestial</button>
+                <button data-mode="both" class="active">Both</button>
+
+            </div>
+
+            <div class="preview-controls">
+
+                <span id="previewLabel">Live time</span>
+
+                <input
+                    id="preview"
+                    type="range"
+                    min="0"
+                    max="1439"
+                    value="720"
+                    aria-label="Preview time"
+                >
+
+                <button id="live">Live</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
